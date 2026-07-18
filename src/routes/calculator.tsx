@@ -34,34 +34,30 @@ function evaluate(expr: string): string {
   const solveMatch = src.match(/^solve\((.+),\s*([a-zA-Z]\w*)\)$/s);
   if (solveMatch) {
     const [, eq, v] = solveMatch;
-    const roots = math.polynomialRoot ? undefined : undefined;
-    void roots;
-    // fall back to symbolic simplification via nerdamer-like: use math.simplify
     try {
       const parts = eq.split("=");
       const lhs = parts[0];
       const rhs = parts[1] ?? "0";
       const zeroForm = math.simplify(`(${lhs}) - (${rhs})`).toString();
-      // try quadratic ax^2+bx+c: use math.polynomialRoot if available
       const node = math.parse(zeroForm);
-      const coeffs: number[] = [];
-      // extract coefficients up to degree 4 via evaluation at points
       const f = node.compile();
       const N = 5;
-      // build Vandermonde
       const A: number[][] = [];
-      const b: number[] = [];
+      const bv: number[] = [];
       for (let i = 0; i < N; i++) {
         const x = i - 2;
         A.push([1, x, x*x, x*x*x, x*x*x*x]);
-        b.push(Number(f.evaluate({ [v]: x })));
+        bv.push(Number(f.evaluate({ [v]: x })));
       }
-      const c = math.lusolve(A, b) as unknown as number[][];
+      const c = math.lusolve(A, bv) as unknown as number[][];
       const arr = c.map((r) => Number(r[0]));
       while (arr.length && Math.abs(arr[arr.length-1]) < 1e-9) arr.pop();
-      if (arr.length <= 3) {
-        const roots2 = math.polynomialRoot(...arr) as unknown as (number | { re:number; im:number })[];
-        return `${v} = ${roots2.map(String).join(", ")}`;
+      if (arr.length === 3) {
+        const roots2 = math.polynomialRoot(arr[0], arr[1], arr[2]) as unknown as unknown[];
+        return `${v} = ${roots2.map((r) => math.format(r, { precision: 6 })).join(", ")}`;
+      }
+      if (arr.length === 2) {
+        return `${v} = ${math.format(-arr[0]/arr[1], { precision: 10 })}`;
       }
       return `零点表达式: ${zeroForm} = 0`;
     } catch (e) { return "解方程失败：" + (e as Error).message; }
