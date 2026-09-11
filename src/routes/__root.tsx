@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { PageBackground } from "@/components/PageBackground";
 
 function NotFoundComponent() {
   return (
@@ -64,7 +65,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap" },
@@ -101,6 +103,8 @@ function NavBar() {
           <Link to="/experiments" activeProps={active} className={linkCls}>实验室</Link>
           <Link to="/quiz" activeProps={active} className={linkCls}>题库</Link>
           <Link to="/calculator" activeProps={active} className={linkCls}>计算器</Link>
+          <Link to="/search" activeProps={active} className={linkCls}>搜索</Link>
+          <Link to="/offline" activeProps={active} className={linkCls}>离线</Link>
         </nav>
       </div>
     </header>
@@ -111,6 +115,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
+      <PageBackground />
       <NavBar />
       <main className="max-w-6xl mx-auto px-4 py-8">
         <Outlet />
