@@ -9,15 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as ExperimentsRouteImport } from './routes/experiments'
 import { Route as CalculatorRouteImport } from './routes/calculator'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LearnSubjectRouteImport } from './routes/learn.$subject'
 
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuizRoute = QuizRouteImport.update({
   id: '/quiz',
   path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfflineRoute = OfflineRouteImport.update({
+  id: '/offline',
+  path: '/offline',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperimentsRoute = ExperimentsRouteImport.update({
@@ -28,6 +41,11 @@ const ExperimentsRoute = ExperimentsRouteImport.update({
 const CalculatorRoute = CalculatorRouteImport.update({
   id: '/calculator',
   path: '/calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -43,55 +61,100 @@ const LearnSubjectRoute = LearnSubjectRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/calculator': typeof CalculatorRoute
   '/experiments': typeof ExperimentsRoute
+  '/offline': typeof OfflineRoute
   '/quiz': typeof QuizRoute
+  '/search': typeof SearchRoute
   '/learn/$subject': typeof LearnSubjectRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/calculator': typeof CalculatorRoute
   '/experiments': typeof ExperimentsRoute
+  '/offline': typeof OfflineRoute
   '/quiz': typeof QuizRoute
+  '/search': typeof SearchRoute
   '/learn/$subject': typeof LearnSubjectRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/calculator': typeof CalculatorRoute
   '/experiments': typeof ExperimentsRoute
+  '/offline': typeof OfflineRoute
   '/quiz': typeof QuizRoute
+  '/search': typeof SearchRoute
   '/learn/$subject': typeof LearnSubjectRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/calculator' | '/experiments' | '/quiz' | '/learn/$subject'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/calculator'
+    | '/experiments'
+    | '/offline'
+    | '/quiz'
+    | '/search'
+    | '/learn/$subject'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/calculator' | '/experiments' | '/quiz' | '/learn/$subject'
+  to:
+    | '/'
+    | '/auth'
+    | '/calculator'
+    | '/experiments'
+    | '/offline'
+    | '/quiz'
+    | '/search'
+    | '/learn/$subject'
   id:
     | '__root__'
     | '/'
+    | '/auth'
     | '/calculator'
     | '/experiments'
+    | '/offline'
     | '/quiz'
+    | '/search'
     | '/learn/$subject'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
   CalculatorRoute: typeof CalculatorRoute
   ExperimentsRoute: typeof ExperimentsRoute
+  OfflineRoute: typeof OfflineRoute
   QuizRoute: typeof QuizRoute
+  SearchRoute: typeof SearchRoute
   LearnSubjectRoute: typeof LearnSubjectRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quiz': {
       id: '/quiz'
       path: '/quiz'
       fullPath: '/quiz'
       preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offline': {
+      id: '/offline'
+      path: '/offline'
+      fullPath: '/offline'
+      preLoaderRoute: typeof OfflineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experiments': {
@@ -106,6 +169,13 @@ declare module '@tanstack/react-router' {
       path: '/calculator'
       fullPath: '/calculator'
       preLoaderRoute: typeof CalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -127,11 +197,24 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
   CalculatorRoute: CalculatorRoute,
   ExperimentsRoute: ExperimentsRoute,
+  OfflineRoute: OfflineRoute,
   QuizRoute: QuizRoute,
+  SearchRoute: SearchRoute,
   LearnSubjectRoute: LearnSubjectRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
