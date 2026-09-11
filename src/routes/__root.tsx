@@ -105,6 +105,7 @@ function NavBar() {
           <Link to="/calculator" activeProps={active} className={linkCls}>计算器</Link>
           <Link to="/search" activeProps={active} className={linkCls}>搜索</Link>
           <Link to="/offline" activeProps={active} className={linkCls}>离线</Link>
+          <Link to="/auth" activeProps={active} className={linkCls}>我的</Link>
         </nav>
       </div>
     </header>
