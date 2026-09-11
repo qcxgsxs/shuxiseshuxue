@@ -14,16 +14,207 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      favorites: {
+        Row: {
+          created_at: string
+          grade: string | null
+          id: string
+          subject: string | null
+          title: string
+          user_id: string
+          video_bv: string | null
+          video_id: string
+        }
+        Insert: {
+          created_at?: string
+          grade?: string | null
+          id?: string
+          subject?: string | null
+          title: string
+          user_id: string
+          video_bv?: string | null
+          video_id: string
+        }
+        Update: {
+          created_at?: string
+          grade?: string | null
+          id?: string
+          subject?: string | null
+          title?: string
+          user_id?: string
+          video_bv?: string | null
+          video_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      resources: {
+        Row: {
+          chapter: string
+          cover_url: string | null
+          created_at: string
+          grade: string | null
+          id: string
+          points: string[]
+          sort_order: number
+          subject: string
+          textbook: string | null
+          title: string
+          updated_at: string
+          video_bv: string
+        }
+        Insert: {
+          chapter: string
+          cover_url?: string | null
+          created_at?: string
+          grade?: string | null
+          id?: string
+          points?: string[]
+          sort_order?: number
+          subject: string
+          textbook?: string | null
+          title: string
+          updated_at?: string
+          video_bv: string
+        }
+        Update: {
+          chapter?: string
+          cover_url?: string | null
+          created_at?: string
+          grade?: string | null
+          id?: string
+          points?: string[]
+          sort_order?: number
+          subject?: string
+          textbook?: string | null
+          title?: string
+          updated_at?: string
+          video_bv?: string
+        }
+        Relationships: []
+      }
+      study_notes: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          kind: string
+          title: string
+          transcript: string | null
+          user_id: string
+          video_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          kind?: string
+          title: string
+          transcript?: string | null
+          user_id: string
+          video_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          title?: string
+          transcript?: string | null
+          user_id?: string
+          video_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      watch_progress: {
+        Row: {
+          completed: boolean
+          grade: string | null
+          id: string
+          seconds_watched: number
+          subject: string | null
+          title: string
+          updated_at: string
+          user_id: string
+          video_bv: string | null
+          video_id: string
+        }
+        Insert: {
+          completed?: boolean
+          grade?: string | null
+          id?: string
+          seconds_watched?: number
+          subject?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+          video_bv?: string | null
+          video_id: string
+        }
+        Update: {
+          completed?: boolean
+          grade?: string | null
+          id?: string
+          seconds_watched?: number
+          subject?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+          video_bv?: string | null
+          video_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +341,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
