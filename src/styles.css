@@ -105,6 +105,7 @@
       radial-gradient(circle at 85% 20%, oklch(0.92 0.1 200 / 0.4), transparent 40%),
       radial-gradient(circle at 50% 90%, oklch(0.94 0.09 95 / 0.4), transparent 45%);
     background-attachment: fixed;
+    min-height: 100vh;
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0.01em; }
 }
@@ -139,8 +140,17 @@
 }
 
 @utility card-soft {
-  background-color: var(--color-card);
-  border: 1px solid var(--color-border);
+  background-color: color-mix(in oklab, var(--color-card) 78%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
   border-radius: var(--radius-xl);
-  box-shadow: 0 4px 24px -8px oklch(0.5 0.15 285 / 0.15);
+  box-shadow: 0 4px 24px -8px oklch(0.5 0.15 285 / 0.25);
+}
+
+@utility card-glass {
+  background-color: color-mix(in oklab, var(--color-card) 72%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 6px 28px -10px oklch(0.4 0.15 285 / 0.35);
 }

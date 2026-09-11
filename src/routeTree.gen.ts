@@ -9,15 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as ExperimentsRouteImport } from './routes/experiments'
 import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LearnSubjectRouteImport } from './routes/learn.$subject'
 
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuizRoute = QuizRouteImport.update({
   id: '/quiz',
   path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfflineRoute = OfflineRouteImport.update({
+  id: '/offline',
+  path: '/offline',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperimentsRoute = ExperimentsRouteImport.update({
@@ -45,14 +57,18 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
   '/experiments': typeof ExperimentsRoute
+  '/offline': typeof OfflineRoute
   '/quiz': typeof QuizRoute
+  '/search': typeof SearchRoute
   '/learn/$subject': typeof LearnSubjectRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
   '/experiments': typeof ExperimentsRoute
+  '/offline': typeof OfflineRoute
   '/quiz': typeof QuizRoute
+  '/search': typeof SearchRoute
   '/learn/$subject': typeof LearnSubjectRoute
 }
 export interface FileRoutesById {
@@ -60,20 +76,38 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
   '/experiments': typeof ExperimentsRoute
+  '/offline': typeof OfflineRoute
   '/quiz': typeof QuizRoute
+  '/search': typeof SearchRoute
   '/learn/$subject': typeof LearnSubjectRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/calculator' | '/experiments' | '/quiz' | '/learn/$subject'
+  fullPaths:
+    | '/'
+    | '/calculator'
+    | '/experiments'
+    | '/offline'
+    | '/quiz'
+    | '/search'
+    | '/learn/$subject'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/calculator' | '/experiments' | '/quiz' | '/learn/$subject'
+  to:
+    | '/'
+    | '/calculator'
+    | '/experiments'
+    | '/offline'
+    | '/quiz'
+    | '/search'
+    | '/learn/$subject'
   id:
     | '__root__'
     | '/'
     | '/calculator'
     | '/experiments'
+    | '/offline'
     | '/quiz'
+    | '/search'
     | '/learn/$subject'
   fileRoutesById: FileRoutesById
 }
@@ -81,17 +115,33 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalculatorRoute: typeof CalculatorRoute
   ExperimentsRoute: typeof ExperimentsRoute
+  OfflineRoute: typeof OfflineRoute
   QuizRoute: typeof QuizRoute
+  SearchRoute: typeof SearchRoute
   LearnSubjectRoute: typeof LearnSubjectRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quiz': {
       id: '/quiz'
       path: '/quiz'
       fullPath: '/quiz'
       preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offline': {
+      id: '/offline'
+      path: '/offline'
+      fullPath: '/offline'
+      preLoaderRoute: typeof OfflineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experiments': {
@@ -129,7 +179,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalculatorRoute: CalculatorRoute,
   ExperimentsRoute: ExperimentsRoute,
+  OfflineRoute: OfflineRoute,
   QuizRoute: QuizRoute,
+  SearchRoute: SearchRoute,
   LearnSubjectRoute: LearnSubjectRoute,
 }
 export const routeTree = rootRouteImport
