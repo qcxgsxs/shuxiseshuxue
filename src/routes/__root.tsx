@@ -91,7 +91,7 @@ function NavBar() {
   const linkCls = "px-3 py-1.5 rounded-full text-sm font-medium hover:bg-secondary transition-colors";
   const active = { className: linkCls + " rainbow-bg text-white hover:opacity-90" };
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-lg bg-background/70 border-b">
+    <header className="sticky top-0 z-40">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-2">
           <span className="text-2xl">🌟</span>
