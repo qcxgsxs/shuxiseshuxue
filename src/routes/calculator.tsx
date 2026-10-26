@@ -116,7 +116,7 @@ function CalcPage() {
             value={expr}
             onChange={(e) => setExpr(e.target.value)}
             rows={3}
-            className="w-full font-mono text-sm p-3 rounded-lg border bg-input/40 focus:outline-none focus:ring-2 focus:ring-ring resize-y"
+            className="w-full font-mono text-sm p-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-ring resize-y"
           />
           <div className="grid grid-cols-6 gap-1.5">
             {keys.map((k) => (

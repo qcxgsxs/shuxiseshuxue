@@ -64,14 +64,14 @@ function AuthPage() {
       <p className="mt-2 text-center text-sm text-muted-foreground">登录后收藏课程、跨设备同步学习进度</p>
       <div className="mt-6 space-y-3">
         <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="邮箱"
-          className="w-full rounded-xl border bg-card/80 px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary" />
+          className="w-full rounded-xl border bg-transparent px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary" />
         <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="密码（至少 6 位）"
-          className="w-full rounded-xl border bg-card/80 px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary" />
+          className="w-full rounded-xl border bg-transparent px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary" />
         <button disabled={busy} onClick={() => void submit()}
           className="w-full rounded-xl rainbow-bg py-2.5 text-sm font-semibold text-white disabled:opacity-60">
           {busy ? "请稍候…" : mode === "in" ? "登录" : "注册"}
         </button>
-        <button onClick={() => void google()} className="w-full rounded-xl border bg-card/80 py-2.5 text-sm font-semibold">
+        <button onClick={() => void google()} className="w-full rounded-xl border bg-transparent py-2.5 text-sm font-semibold">
           使用 Google 账号继续
         </button>
       </div>
