@@ -55,7 +55,7 @@ function SearchPage() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="搜索章节、知识点、老师，例如：圆锥曲线 / 凸透镜 / 有理数"
-          className="mt-4 w-full rounded-full border bg-card/80 px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-primary"
+          className="mt-4 w-full rounded-full border bg-transparent px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-primary"
         />
       </div>
 

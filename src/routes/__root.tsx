@@ -5,9 +5,10 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, type ReactNode } from "react";
+import { lazy, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -74,8 +75,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
+  notFoundComponent: lazy(async () => ({ default: NotFoundComponent })),
+  errorComponent: lazy(async () => ({
+    default: (props: ErrorComponentProps) => (
+      <ErrorComponent error={props.error instanceof Error ? props.error : new Error(String(props.error))} reset={props.reset} />
+    ),
+  })),
 });
 
 function RootShell({ children }: { children: ReactNode }) {
@@ -91,7 +96,7 @@ function NavBar() {
   const linkCls = "px-3 py-1.5 rounded-full text-sm font-medium hover:bg-secondary transition-colors";
   const active = { className: linkCls + " rainbow-bg text-white hover:opacity-90" };
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-lg bg-background/70 border-b">
+    <header className="sticky top-0 z-40">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-2">
           <span className="text-2xl">🌟</span>
