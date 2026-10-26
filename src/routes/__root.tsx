@@ -5,6 +5,9 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  lazyRouteComponent,
+  ErrorComponentProps,
+  NotFoundError,
 } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, type ReactNode } from "react";
