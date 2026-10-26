@@ -5,12 +5,10 @@ import {
   useRouter,
   HeadContent,
   Scripts,
-  lazyRouteComponent,
-  ErrorComponentProps,
-  NotFoundError,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, type ReactNode } from "react";
+import { lazy, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
