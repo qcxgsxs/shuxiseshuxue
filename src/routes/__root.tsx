@@ -77,7 +77,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   component: RootComponent,
   notFoundComponent: lazy(async () => ({ default: NotFoundComponent })),
   errorComponent: lazy(async () => ({
-    default: (props: ErrorComponentProps) => <ErrorComponent error={props.error} reset={props.reset} />,
+    default: (props: ErrorComponentProps) => (
+      <ErrorComponent error={props.error instanceof Error ? props.error : new Error(String(props.error))} reset={props.reset} />
+    ),
   })),
 });
 
