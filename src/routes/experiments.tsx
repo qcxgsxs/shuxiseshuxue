@@ -59,7 +59,7 @@ function ExperimentsPage() {
                 {active.subject === "physics" ? "物理" : "化学"}
               </span>
             </div>
-            <h2 className="mt-2 text-xl font-bold">{active.title}</h2>
+            <h2 className="mt-2 text-xl font-bold rainbow-text">{active.title}</h2>
             <p className="text-sm text-muted-foreground mt-1">{active.desc}</p>
           </div>
         </div>
