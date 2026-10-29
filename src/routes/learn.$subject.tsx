@@ -39,7 +39,7 @@ function LearnPage() {
       <div className="flex items-center gap-3">
         <div className="text-4xl">{s.emoji}</div>
         <div>
-          <h1 className="text-3xl font-bold" style={{ color: s.color }}>{s.name}课程</h1>
+          <h1 className="text-3xl font-bold rainbow-text">{s.name}课程</h1>
           <p className="text-sm text-muted-foreground">{s.desc}</p>
         </div>
       </div>
@@ -95,7 +95,7 @@ function LearnPage() {
             <>
               <div className="card-soft p-5">
                 <div className="flex items-center justify-between flex-wrap gap-3">
-                  <h2 className="text-xl font-bold">{active.title}</h2>
+                  <h2 className="text-xl font-bold rainbow-text">{active.title}</h2>
                   <div className="flex gap-1 bg-secondary rounded-full p-1">
                     <button onClick={() => setMode("video")} className={`px-3 py-1 text-sm rounded-full ${mode==="video"?"bg-card shadow":""}`}>🎬 视频讲题</button>
                     <button onClick={() => setMode("audio")} className={`px-3 py-1 text-sm rounded-full ${mode==="audio"?"bg-card shadow":""}`}>🎧 音频讲题</button>

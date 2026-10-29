@@ -63,13 +63,13 @@
   --input: oklch(0.94 0.02 280);
   --ring: oklch(0.55 0.22 285);
 
-  --star-red: oklch(0.68 0.22 25);
-  --star-orange: oklch(0.75 0.18 60);
-  --star-yellow: oklch(0.87 0.17 95);
-  --star-green: oklch(0.72 0.18 150);
-  --star-cyan: oklch(0.75 0.13 200);
-  --star-blue: oklch(0.62 0.19 250);
-  --star-purple: oklch(0.58 0.22 300);
+  --star-red: oklch(0.58 0.24 25);
+  --star-orange: oklch(0.62 0.2 55);
+  --star-yellow: oklch(0.68 0.18 85);
+  --star-green: oklch(0.6 0.19 150);
+  --star-cyan: oklch(0.62 0.14 200);
+  --star-blue: oklch(0.52 0.2 250);
+  --star-purple: oklch(0.5 0.24 300);
 }
 
 .dark {
@@ -129,6 +129,8 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 1px oklch(0.2 0.05 280 / 0.45));
 }
 
 @utility rainbow-bg {
